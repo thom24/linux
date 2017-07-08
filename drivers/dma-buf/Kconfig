@@ -21,6 +21,7 @@ config SW_SYNC
 	bool "Sync File Validation Framework"
 	default n
 	depends on SYNC_FILE
+	depends on DMA_SHARED_BUFFER=y
 	depends on DEBUG_FS
 	help
 	  A sync object driver that uses a 32bit counter to coordinate
@@ -33,7 +34,7 @@ config SW_SYNC
 config UDMABUF
 	bool "userspace dmabuf misc driver"
 	default n
-	depends on DMA_SHARED_BUFFER
+	depends on DMA_SHARED_BUFFER=y
 	depends on MEMFD_CREATE || COMPILE_TEST
 	depends on MMU
 	help

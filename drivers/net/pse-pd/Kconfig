@@ -52,4 +52,15 @@ config PSE_TPS23881
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called tps23881.
+
+config PSE_ICPLUS_IP804
+	tristate "IC Plus IP804AR PSE controller"
+	depends on I2C
+	help
+	  This module provides support for the IC Plus IP804AR 4-port
+	  IEEE 802.3af/at Ethernet Power Sourcing Equipment controller.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called icplus_ip804.
+
 endif

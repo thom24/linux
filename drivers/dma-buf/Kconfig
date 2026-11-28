@@ -2,7 +2,7 @@
 menu "DMABUF options"
 
 config SYNC_FILE
-	bool "Explicit Synchronization Framework"
+	tristate "Explicit Synchronization Framework"
 	default n
 	select DMA_SHARED_BUFFER
 	help

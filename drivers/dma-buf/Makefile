@@ -6,7 +6,9 @@ dma-buf-objs-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
 dma-buf-objs-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
 dma-buf-objs-$(CONFIG_DMABUF_HEAPS_SYSTEM)	+= heaps/system_heap.o
 dma-buf-objs-$(CONFIG_DMABUF_HEAPS_CMA)	+= heaps/cma_heap.o
-dma-buf-objs-$(CONFIG_SYNC_FILE)	+= sync_file.o
+ifneq ($(CONFIG_SYNC_FILE),)
+dma-buf-objs-y				+= sync_file.o
+endif
 dma-buf-objs-$(CONFIG_SW_SYNC)		+= sw_sync.o sync_debug.o
 dma-buf-objs-$(CONFIG_UDMABUF)		+= udmabuf.o
 dma-buf-objs-$(CONFIG_DMABUF_SYSFS_STATS) += dma-buf-sysfs-stats.o

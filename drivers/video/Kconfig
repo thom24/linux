@@ -55,7 +55,7 @@ config VGASTATE
        default n
 
 config VIDEOMODE_HELPERS
-	bool
+	tristate
 
 config HDMI
 	tristate

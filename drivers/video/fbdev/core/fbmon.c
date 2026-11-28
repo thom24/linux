@@ -1310,7 +1310,7 @@ int fb_get_mode(int flags, u32 val, struct fb_var_screeninfo *var, struct fb_inf
 	return err;
 }
 
-#ifdef CONFIG_VIDEOMODE_HELPERS
+#if IS_REACHABLE(CONFIG_VIDEOMODE_HELPERS)
 int fb_videomode_from_videomode(const struct videomode *vm,
 				struct fb_videomode *fbmode)
 {

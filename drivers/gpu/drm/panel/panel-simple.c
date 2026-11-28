@@ -576,7 +576,7 @@ static int panel_simple_override_nondefault_lvds_datamapping(struct device *dev,
 
 static const struct panel_desc *panel_simple_get_desc(struct device *dev)
 {
-	if (IS_ENABLED(CONFIG_DRM_MIPI_DSI) &&
+	if (IS_REACHABLE(CONFIG_DRM_MIPI_DSI) &&
 	    dev_is_mipi_dsi(dev)) {
 		const struct panel_desc_dsi *dsi_desc;
 
@@ -5828,7 +5828,7 @@ static int __init panel_simple_init(void)
 	if (err < 0)
 		return err;
 
-	if (IS_ENABLED(CONFIG_DRM_MIPI_DSI)) {
+	if (IS_REACHABLE(CONFIG_DRM_MIPI_DSI)) {
 		err = mipi_dsi_driver_register(&panel_simple_dsi_driver);
 		if (err < 0)
 			goto err_did_platform_register;
@@ -5845,7 +5845,7 @@ module_init(panel_simple_init);
 
 static void __exit panel_simple_exit(void)
 {
-	if (IS_ENABLED(CONFIG_DRM_MIPI_DSI))
+	if (IS_REACHABLE(CONFIG_DRM_MIPI_DSI))
 		mipi_dsi_driver_unregister(&panel_simple_dsi_driver);
 
 	platform_driver_unregister(&panel_simple_platform_driver);

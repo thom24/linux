@@ -7,6 +7,7 @@
 
 #include <linux/errno.h>
 #include <linux/export.h>
+#include <linux/module.h>
 #include <video/display_timing.h>
 #include <video/videomode.h>
 
@@ -42,3 +43,6 @@ int videomode_from_timings(const struct display_timings *disp,
 	return 0;
 }
 EXPORT_SYMBOL_GPL(videomode_from_timings);
+
+MODULE_DESCRIPTION("Display timing and videomode helpers");
+MODULE_LICENSE("GPL");

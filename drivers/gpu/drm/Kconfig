@@ -42,6 +42,11 @@ config DRM_MIPI_DSI
 	bool
 	depends on DRM
 
+config DRM_VIDEOMODE_HELPERS
+	tristate
+	depends on DRM
+	default VIDEOMODE_HELPERS
+
 config DRM_KMS_HELPER
 	tristate
 	depends on DRM

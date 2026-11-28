@@ -7,6 +7,7 @@
 #include <linux/errno.h>
 #include <linux/export.h>
 #include <linux/kernel.h>
+#include <linux/module.h>
 #include <linux/time64.h>
 
 #include <linux/phy/phy.h>
@@ -185,3 +186,6 @@ int phy_mipi_dphy_config_validate(struct phy_configure_opts_mipi_dphy *cfg)
 	return 0;
 }
 EXPORT_SYMBOL(phy_mipi_dphy_config_validate);
+
+MODULE_DESCRIPTION("MIPI D-PHY configuration helpers");
+MODULE_LICENSE("GPL");

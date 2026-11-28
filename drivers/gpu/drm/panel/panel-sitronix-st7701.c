@@ -1433,7 +1433,7 @@ static int __init st7701_driver_init(void)
 			return err;
 	}
 
-	if (IS_ENABLED(CONFIG_DRM_MIPI_DSI)) {
+	if (IS_REACHABLE(CONFIG_DRM_MIPI_DSI)) {
 		err = mipi_dsi_driver_register(&st7701_dsi_driver);
 		if (err) {
 			if (IS_ENABLED(CONFIG_SPI))
@@ -1448,7 +1448,7 @@ module_init(st7701_driver_init);
 
 static void __exit st7701_driver_exit(void)
 {
-	if (IS_ENABLED(CONFIG_DRM_MIPI_DSI))
+	if (IS_REACHABLE(CONFIG_DRM_MIPI_DSI))
 		mipi_dsi_driver_unregister(&st7701_dsi_driver);
 
 	if (IS_ENABLED(CONFIG_SPI))

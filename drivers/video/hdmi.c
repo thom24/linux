@@ -27,6 +27,7 @@
 #include <linux/errno.h>
 #include <linux/export.h>
 #include <linux/hdmi.h>
+#include <linux/module.h>
 #include <linux/string.h>
 #include <linux/device.h>
 
@@ -1919,3 +1920,6 @@ int hdmi_infoframe_unpack(union hdmi_infoframe *frame,
 	return ret;
 }
 EXPORT_SYMBOL(hdmi_infoframe_unpack);
+
+MODULE_DESCRIPTION("HDMI infoframe helpers");
+MODULE_LICENSE("Dual MIT/GPL");

@@ -58,7 +58,7 @@ config VIDEOMODE_HELPERS
 	bool
 
 config HDMI
-	bool
+	tristate
 
 endif # HAS_IOMEM
 

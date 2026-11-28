@@ -5,6 +5,7 @@
 
 menuconfig IIO
 	tristate "Industrial I/O support"
+	select DMA_SHARED_BUFFER if IIO_BUFFER
 	help
 	  The industrial I/O subsystem provides a unified framework for
 	  drivers for many different types of embedded sensors using a
@@ -14,7 +15,6 @@ if IIO
 
 config IIO_BUFFER
 	bool "Enable buffer support within IIO"
-	select DMA_SHARED_BUFFER
 	help
 	  Provide core support for various buffer based data
 	  acquisition methods.

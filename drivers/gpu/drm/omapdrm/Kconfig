@@ -59,6 +59,7 @@ config OMAP2_DSS_VENC
 
 config OMAP2_DSS_HDMI_COMMON
 	bool
+	select DRM_DISPLAY_HDMI_HELPER
 
 config OMAP4_DSS_HDMI
 	bool "HDMI support for OMAP4"

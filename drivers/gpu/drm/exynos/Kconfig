@@ -5,7 +5,7 @@ config DRM_EXYNOS
 	depends on ARCH_S3C64XX || ARCH_S5PV210 || ARCH_EXYNOS || COMPILE_TEST
 	depends on MMU
 	select DRM_CLIENT_SELECTION
-	select DRM_DISPLAY_HELPER if DRM_EXYNOS_DP
+	select DRM_DISPLAY_HELPER if DRM_EXYNOS_DP || DRM_EXYNOS_HDMI
 	select DRM_KMS_HELPER
 	select VIDEOMODE_HELPERS
 	select FB_DMAMEM_HELPERS if DRM_FBDEV_EMULATION
@@ -80,6 +80,7 @@ config DRM_EXYNOS_HDMI
 	bool "HDMI"
 	depends on DRM_EXYNOS_MIXER || DRM_EXYNOS5433_DECON
 	select CEC_CORE if CEC_NOTIFIER
+	select DRM_DISPLAY_HDMI_HELPER
 	help
 	  Choose this option if you want to use Exynos HDMI for DRM.
 

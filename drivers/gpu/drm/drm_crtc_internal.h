@@ -42,6 +42,7 @@ enum drm_color_encoding;
 enum drm_color_range;
 enum drm_connector_force;
 enum drm_mode_status;
+enum hdmi_picture_aspect;
 
 struct cea_sad;
 struct drm_atomic_state;
@@ -303,6 +304,9 @@ void drm_edid_cta_sad_get(const struct cea_sad *cta_sad, u8 *sad);
 void drm_edid_cta_sad_set(struct cea_sad *cta_sad, const u8 *sad);
 ssize_t drm_edid_connector_property_show(struct drm_connector *connector,
 					 char *buf, loff_t off, size_t count);
+enum hdmi_picture_aspect drm_get_cea_aspect_ratio(const u8 video_code);
+enum hdmi_picture_aspect drm_get_hdmi_aspect_ratio(const u8 video_code);
+u8 drm_match_hdmi_mode(const struct drm_display_mode *to_match);
 
 /* drm_edid_load.c */
 #ifdef CONFIG_DRM_LOAD_EDID_FIRMWARE

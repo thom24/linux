@@ -260,6 +260,12 @@ Functions Reference
 .. kernel-doc:: drivers/gpu/drm/display/drm_hdmi_state_helper.c
    :export:
 
+HDMI Helper Functions Reference
+===============================
+
+.. kernel-doc:: drivers/gpu/drm/display/drm_hdmi_helper.c
+   :export:
+
 HDCP Helper Functions Reference
 ===============================
 

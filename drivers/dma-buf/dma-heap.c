@@ -13,6 +13,7 @@
 #include <linux/err.h>
 #include <linux/export.h>
 #include <linux/list.h>
+#include <linux/module.h>
 #include <linux/nospec.h>
 #include <linux/syscalls.h>
 #include <linux/uaccess.h>
@@ -331,3 +332,7 @@ static int dma_heap_init(void)
 	return 0;
 }
 subsys_initcall(dma_heap_init);
+
+MODULE_DESCRIPTION("DMA-BUF userland memory heaps");
+MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("DMA_BUF");

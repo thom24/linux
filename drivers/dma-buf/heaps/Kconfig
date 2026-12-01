@@ -7,7 +7,7 @@ config DMABUF_HEAPS_SYSTEM
 
 config DMABUF_HEAPS_CMA
 	bool "DMA-BUF CMA Heap"
-	depends on DMABUF_HEAPS && DMA_CMA
+	depends on DMABUF_HEAPS=y && DMA_CMA
 	help
 	  Choose this option to enable dma-buf CMA heap. This heap is backed
 	  by the Contiguous Memory Allocator (CMA). If your system has these

@@ -3,9 +3,8 @@ obj-$(CONFIG_DMA_SHARED_BUFFER) := dma-shared-buffer.o
 
 dma-buf-objs-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
 	 dma-fence-unwrap.o dma-resv.o
-dma-buf-objs-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
-dma-buf-objs-$(CONFIG_DMABUF_HEAPS_SYSTEM)	+= heaps/system_heap.o
-dma-buf-objs-$(CONFIG_DMABUF_HEAPS_CMA)	+= heaps/cma_heap.o
+obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
 ifneq ($(CONFIG_SYNC_FILE),)
 dma-buf-objs-y				+= sync_file.o
 endif

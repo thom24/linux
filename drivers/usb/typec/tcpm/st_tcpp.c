@@ -5,6 +5,7 @@
  * Copyright (C) 2026 STMicroelectronics
  */
 
+#include <linux/gpio/consumer.h>
 #include <linux/i2c.h>
 #include <linux/of_irq.h>
 #include <linux/mutex.h>
